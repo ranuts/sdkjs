@@ -25,8 +25,8 @@ Outputs are generated under `deploy/sdkjs/`.
 
 ### CI & Release Workflow
 Workflow: `.github/workflows/build-offline.yml`
-- **Push to `ranuts-*` branch** or **Manual `workflow_dispatch`**: builds `word`, `cell`, `slide` + static assets, applies the offline patch, verifies contract symbols, and uploads `sdkjs-offline.tar.gz` + `SHA256SUMS.txt` as a GitHub Actions artifact.
-- **Push tag `ranuts-v*`** (e.g. `git tag ranuts-v9.3.0.133-1 && git push origin ranuts-v9.3.0.133-1`): automatically publishes a GitHub Release with `sdkjs-offline.tar.gz` and `SHA256SUMS.txt`.
+- **Push to `ranuts-*` branch** or **Manual `workflow_dispatch`**: compiles `word`, `cell`, `slide` + static assets **in parallel** with Closure Compiler `--level=SIMPLE --map`, separates V3 Source Maps (`sdkjs-sourcemaps.tar.gz`) from production output, applies the offline patch, verifies all 16 contract symbols, and uploads `sdkjs-offline.tar.gz` + `sdkjs-sourcemaps.tar.gz` + `SHA256SUMS.txt` as GitHub Actions artifacts.
+- **Push tag `ranuts-v*`** (e.g. `git tag ranuts-v9.3.0.133-2 && git push origin ranuts-v9.3.0.133-2`): automatically publishes a GitHub Release with `sdkjs-offline.tar.gz`, `sdkjs-sourcemaps.tar.gz`, and `SHA256SUMS.txt`.
 
 ---
 
