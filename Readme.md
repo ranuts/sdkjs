@@ -28,6 +28,9 @@ Workflow: `.github/workflows/build-offline.yml`
 - **Push to `ranuts-*` branch** or **Manual `workflow_dispatch`**: compiles `word`, `cell`, `slide` + static assets **in parallel** with Closure Compiler `--level=SIMPLE --map`, separates V3 Source Maps (`sdkjs-sourcemaps.tar.gz`) from production output, applies the offline patch, verifies all 16 contract symbols, and uploads `sdkjs-offline.tar.gz` + `sdkjs-sourcemaps.tar.gz` + `SHA256SUMS.txt` as GitHub Actions artifacts.
 - **Push tag `ranuts-v*`** (e.g. `git tag ranuts-v9.3.0.133-2 && git push origin ranuts-v9.3.0.133-2`): automatically publishes a GitHub Release with `sdkjs-offline.tar.gz`, `sdkjs-sourcemaps.tar.gz`, and `SHA256SUMS.txt`.
 
+### Process Changelogs
+Record every code or CI change in [`docs/changelogs/`](docs/changelogs/README.md) (`YYYY-MM-DD-<short-english-slug>.md`) and register it in `docs/changelogs/README.md` following the same 6-section convention as `ranuts/document`.
+
 ---
 
 ## Sdkjs
