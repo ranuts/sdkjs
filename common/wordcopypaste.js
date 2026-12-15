@@ -10575,8 +10575,6 @@ PasteProcessor.prototype =
 			if ("tr" === tr.nodeName.toLowerCase()) {
 				nCurSum = 0;
 				nCurColWidth = 0;
-				var minRowSpanIndex = null;
-				var nMinRowSpanCount = null;//минимальный rowspan ячеек строки
 				for (j = 0, length2 = tr.childNodes.length; j < length2; ++j) {
 					tc = tr.childNodes[j];
 					tcName = tc.nodeName.toLowerCase();
@@ -10606,19 +10604,8 @@ PasteProcessor.prototype =
 						nCurRowSpan = tc.getAttribute("rowspan");
 						if (null != nCurRowSpan) {
 							nCurRowSpan = nCurRowSpan - 0;
-							if (null == nMinRowSpanCount) {
-								nMinRowSpanCount = nCurRowSpan;
-								minRowSpanIndex = j;
-							} else if (nMinRowSpanCount > nCurRowSpan) {
-								nMinRowSpanCount = nCurRowSpan;
-								minRowSpanIndex = j;
-							}
-
 							if (nCurRowSpan > 1)
 								oRowSpans[nCurColWidth] = {row: nCurRowSpan - 1, col: nColSpan, width: dWidth};
-						} else {
-							nMinRowSpanCount = 0;
-							minRowSpanIndex = j;
 						}
 
 						nCurSum += dWidth;
@@ -10632,18 +10619,6 @@ PasteProcessor.prototype =
 				}
 				nAllSum += nCurSum;
 				fParseSpans();
-				//Удаляем лишние rowspan
-				if (nMinRowSpanCount > 1) {
-					for (j = 0, length2 = tr.childNodes.length; j < length2; ++j) {
-						tc = tr.childNodes[j];
-						tcName = tc.nodeName.toLowerCase();
-						if (minRowSpanIndex !== j && ("td" === tcName || "th" === tcName)) {
-							nCurRowSpan = tc.getAttribute("rowspan");
-							if (null != nCurRowSpan)
-								tc.setAttribute("rowspan", nCurRowSpan - nMinRowSpanCount);
-						}
-					}
-				}
 				if (dMaxSum < nCurSum)
 					dMaxSum = nCurSum;
 				//удаляем пустые tr
@@ -11676,7 +11651,7 @@ PasteProcessor.prototype =
 		for (var i = 0, length = node.childNodes.length; i < length; ++i) {
 			var tr = node.childNodes[i];
 			//TODO временная правка в условии для того, чтобы избежать ошибки при копировании из excel мерженной ячейки
-			if ("tr" === tr.nodeName.toLowerCase() && tr.childNodes && tr.childNodes.length) {
+			if ("tr" === tr.nodeName.toLowerCase() && tr.childNodes && (tr.childNodes.length || oRowSpans[0])) {
 				var row = table.private_AddRow(table.Content.length, 0);
 				if (bFirstRow && pPr.repeatHeaderRow) {
 					row.Pr.TableHeader = true;
