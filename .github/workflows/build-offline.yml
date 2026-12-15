@@ -36,7 +36,7 @@ jobs:
           cache-dependency-path: build/npm-shrinkwrap.json
 
       - name: Setup Java (for Closure Compiler)
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
@@ -50,7 +50,7 @@ jobs:
         env:
           PRODUCT_VERSION: ${{ inputs.product_version || '9.3.0.133' }}
           BUILD_NUMBER: ${{ inputs.build_number || '1' }}
-        run: npx grunt clean-deploy compile-word compile-cell compile-slide copy-other
+        run: npx grunt clean-deploy compile-word compile-cell compile-slide copy-other --level=SIMPLE
 
       - name: Apply offline patch & verify contract symbols
         run: node offline/apply-offline-patch.mjs
